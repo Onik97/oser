@@ -5,8 +5,10 @@ Try an exercise and tell us where you got stuck. A precise correction to one sen
 ## Edit a lesson
 
 1. Select **Edit this page** below the lesson. On GitHub, edit the Markdown and use **Preview** to read it.
-2. Describe what changed and why. Submit a pull request from your fork or branch. GitHub runs the checks automatically.
-3. For a technical correction, give a small example or cite a specific reference. Keep complete project solutions out of the lesson.
+2. Commit your change to a branch in your fork and open a pull request targeting `main` in `sampsn/oser`. You don’t need write access.
+3. Explain what changed and why. For a technical correction, give a small example or cite a specific reference. Keep complete project solutions out of the lesson.
+
+If GitHub shows **Awaiting approval**, a maintainer needs to approve the workflow run. You can leave the pull request open while you wait.
 
 You can also [file an issue](https://github.com/sampsn/oser/issues/new/choose) or [discuss a larger change](https://github.com/sampsn/oser/discussions). For sensitive reports use [private reporting](SECURITY.md).
 
@@ -53,7 +55,7 @@ Move links to change the order. Review prerequisites, study paths and indexes wh
 
 ## Working locally
 
-Use Node 24 with npm and Python 3 on macOS, Linux or WSL. Fork the repository, clone your fork and create a branch for one change. Install dependencies with `npm ci --ignore-scripts`.
+Follow [Getting started](README.md#getting-started) to clone your fork, install dependencies and start a preview. Use a separate branch for each change.
 
 | Task | Command |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Open Systems Engineering Roadmap
 
-[Open the Workshop](https://oser.cc/) · [Read the docs](https://oser.cc/guide/) · [Browse the Markdown](curriculum/README.md) · [Contribute](CONTRIBUTING.md)
+[Open the Workshop](https://oser.cc/) · [Read the docs](https://oser.cc/guide/) · [Browse the Markdown](curriculum/README.md) · [Run locally](#getting-started) · [Contribute](CONTRIBUTING.md)
 
 OSER is a project-based map of systems programming for CS students, junior developers and programmers moving closer to the machine. Start at the beginning, choose a specialization or look up the concept you need for a project of your own.
 
@@ -10,7 +10,7 @@ A **project** gives you something substantial to build. Each **mini-project** ad
 
 For example, start with [Unix command-line utilities](curriculum/01-unix-tools/README.md). The [first mini-project](curriculum/01-unix-tools/01a.md) asks you to implement `echo`. Look at how C passes arguments to `main`, read the linked sections, and try printing a few arguments. By the final project you’ll be combining several commands into one program.
 
-- **Getting started** — Check the [prerequisites](curriculum/prerequisites.md) and [development toolchain](curriculum/toolchain.md), then follow [Foundation](curriculum/README.md#foundation) in order.
+- **New to systems programming?** Check the [prerequisites](curriculum/prerequisites.md) and [development toolchain](curriculum/toolchain.md), then follow [Foundation](curriculum/README.md#foundation) in order.
 - **Going deeper** — Explore operating systems, networking, distributed systems, performance, computer architecture, language runtimes or databases. [Career paths](knowledge/goals/) select exercises from the same map.
 - **Looking something up** — Browse [concepts](https://oser.cc/topics/), [data structures and algorithms](curriculum/dsa.md), [techniques](curriculum/techniques.md) and [books](curriculum/books.md).
 
@@ -22,18 +22,49 @@ Guest work stays on your device. Sign in to sync notes, code, files, progress an
 
 Use the [reference pages](https://oser.cc/unix/echo/) with your own tools, or download the [single Markdown file](https://oser.cc/systems-engineering-roadmap.md) or [Obsidian ZIP](https://oser.cc/systems-engineering-roadmap.zip).
 
-## Make a contribution
+## Getting started
 
-A clearer exercise, a corrected citation or a better quiz explanation is a good first change. You can [edit a Markdown file](curriculum/) on GitHub without installing anything. For larger ideas, [open a proposal](https://github.com/sampsn/oser/issues/new?template=curriculum.yml) or [start a discussion](https://github.com/sampsn/oser/discussions).
+To run OSER locally on macOS, Linux or WSL, install **Git, Node.js 24, npm and Python 3**. You can also [edit a lesson on GitHub](CONTRIBUTING.md#edit-a-lesson) without installing anything.
 
-For code changes use Node.js 24, npm and Python 3. From a checkout on macOS, Linux or WSL run
+### Clone and install
+
+[Fork OSER](https://github.com/sampsn/oser/fork), then replace `YOUR-USERNAME` with your GitHub username. To try OSER without a fork, use `sampsn` instead.
 
 ```sh
+git clone https://github.com/YOUR-USERNAME/oser.git
+cd oser
+git switch -c my-change
 npm ci --ignore-scripts
+```
+
+### Run the Workshop
+
+```sh
 npm run workshop
 ```
 
-Open [the local Workshop](http://127.0.0.1:4334/). The first run downloads and verifies public runtime assets from oser.cc. The preview uses an in-memory local database and requires no Cloudflare login. For a smaller Markdown-only preview use `npm run dev` instead.
+Open [http://127.0.0.1:4334/](http://127.0.0.1:4334/). The first run downloads and verifies the compilers and manuals from oser.cc. No Cloudflare login is needed. Local test accounts disappear when you stop the server.
+
+- **After a code change**, stop the server with Ctrl+C and rerun `npm run workshop` to rebuild.
+- **Editing the curriculum?** Run `npm run dev` instead. Open the URL Astro prints for a live preview of the roadmap without the IDE.
+- **Port 4334 busy?** Run `PORT=4335 npm run workshop` and open [port 4335](http://127.0.0.1:4335/).
+
+See [local development](site/README.md#pick-a-preview) for other build options and [Workshop setup](lab/README.md#run-the-workshop) for download and cache details.
+
+## Make a contribution
+
+A clearer exercise, a corrected citation or a better quiz explanation is a good first change. For larger ideas, [open a proposal](https://github.com/sampsn/oser/issues/new?template=curriculum.yml) or [start a discussion](https://github.com/sampsn/oser/discussions).
+
+Before submitting a pull request, stop the preview and run the same checks as GitHub Actions. Run them in order because the builds share `dist/`.
+
+```sh
+npm run check
+npm test
+npm run test:workshop
+npm run compiler:check
+```
+
+Commit your changes, push your branch to your fork and open a pull request against `main` in `sampsn/oser`. Describe what changed and how you tested it.
 
 See [Contributing](CONTRIBUTING.md) for checks and examples, [architecture](docs/architecture.md) for the folder map and [maintenance](docs/maintenance.md) for releases. Follow the [community guidelines](CODE_OF_CONDUCT.md) and [report security concerns privately](SECURITY.md).
 

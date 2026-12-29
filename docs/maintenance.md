@@ -4,6 +4,16 @@
 
 ## Reviewing a pull request
 
+Outside contributors work in forks. Keep write access limited to maintainers.
+
+1. Before approving a GitHub Actions run from a fork, inspect the changes, including workflows, dependencies, build scripts and tests. The checks execute code from the pull request. Review new commits before approving another run.
+2. Review the change itself. Approving a workflow run only lets the tests start. Use a separate pull request review to approve the change.
+3. Before merging, check that the branch is up to date with `main`, the GitHub Actions `check` job passed, review threads are resolved and one approval is current. New reviewable commits dismiss stale approvals.
+
+The [main branch rules](https://github.com/sampsn/oser/rules) let the owner push directly and bypass pull request checks. Use the normal review process for contributions, even when GitHub offers a bypass. Force pushes and deletion of `main` are blocked for everyone.
+
+### What to check
+
 - For a lesson change, read the task, run the smallest example and check its result against the named language or platform. Inspect a citation in context and check the answer explanations. Watch for changes to exercise identity, ordering and prerequisites.
 - For a UI change, try both a phone and a wide screen. On a fresh visit the introduction should be visible above the project list. Open an exercise, move to another exercise and return through history. Verify keyboard access, the theme switch and links between Docs and Workshop.
 - For persistence changes, use local accounts and synthetic data. Verify anonymous isolation, two independent sessions, offline retries, conflict choices and logout. Keep PDFs, credentials and real learner data out of fixtures and logs.
